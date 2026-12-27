@@ -75,8 +75,12 @@ echo  注册邀请码：%INVITE_CODE%
 echo  按 Ctrl+C 或关闭本窗口即可停止服务
 echo.
 
-if not defined NO_BROWSER start "" /b node -e "setTimeout(function(){require('child_process').exec('start http://localhost:'+process.env.PORT)},2500)"
+if not defined NO_BROWSER start "" /b node -e "var h=require('http'),c=require('child_process'),n=0;var t=setInterval(function(){var r=h.get('http://127.0.0.1:'+process.env.PORT+'/api/health',function(s){s.resume();clearInterval(t);c.exec('start http://localhost:'+process.env.PORT)});r.on('error',function(){if(++n===60)clearInterval(t)})},500)"
 node server\src\index.js
+
+echo.
+echo  服务已停止。如果是异常退出，请查看上面的报错信息。
+pause
 goto :eof
 
 rem ================= 开发模式：后端 3100 + Vite 5173 热更新 =================
