@@ -55,6 +55,20 @@ quiz-app/
 
 需要 Node.js ≥ 22。
 
+### 一键启动（Windows）
+
+双击 `quiz-app\start-local.bat`，或在命令行执行：
+
+```bat
+start-local.bat         :: 自动安装依赖、构建前端、启动服务并打开 http://localhost:3000
+start-local.bat dev     :: 开发模式：后端 3100 + Vite 5173（改代码热更新）
+```
+
+- 首次运行自动导入 614 题并创建本地管理员：`admin` / `admin123`（仅本地脚本默认值，可用环境变量 `ADMIN_USERNAME` / `ADMIN_PASSWORD` 覆盖）
+- 注册邀请码默认 `sciau`（`INVITE_CODE` 覆盖），端口 `PORT` 覆盖
+- 服务已在运行时再次双击，会直接打开浏览器
+- 本地数据在 `data/mayuan.db`，删掉该文件即可重置；按 `Ctrl+C` 或关闭窗口停止服务
+
 ```bash
 # 后端（端口 3100，首次启动自动建库并导入 614 题）
 cd server
